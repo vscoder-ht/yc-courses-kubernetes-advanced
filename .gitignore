@@ -46,10 +46,14 @@ terraform.rc
 # Review files
 **/REVIEW.md
 
-# Helm charts dependencies
+# Helm charts dependencies.
+# Vendored dependencies under helm-charts are tracked.
 charts/
-**/charts/
+**/charts/**
+!/helm-charts/**/charts/
+!/helm-charts/**/charts/**
 Chart.lock
+!/helm-charts/**/Chart.lock
 
 # Service account keys
 **/sa-key.json
