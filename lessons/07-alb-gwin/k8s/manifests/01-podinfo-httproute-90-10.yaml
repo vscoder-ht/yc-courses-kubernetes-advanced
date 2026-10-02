@@ -11,7 +11,7 @@ spec:
       sectionName: https
   # DNS зона подставляется из переменной окружения TF_VAR_dns_zone через sed
   hostnames:
-    - podinfo.yc-k8s-advanced.hilbertteam.com
+    - <YOUR_DNS_ZONE>
   rules:
     - matches:
         - path:
