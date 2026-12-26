@@ -41,6 +41,6 @@ data "yandex_cm_certificate" "le-certificate" {
 
 # Logging group - может использоваться для логирования ALB
 # если не потребуется - удалить
-data "yandex_logging_group" "default" {
-  name = "default"
-}
+# data "yandex_logging_group" "default" {
+#   name = "default"
+# }
