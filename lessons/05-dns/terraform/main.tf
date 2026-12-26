@@ -25,7 +25,7 @@ module "kube" {
 
       # Используем подсети k8s-nodes (урок 05)
       node_locations = [
-        for zone in ["ru-central1-a", "ru-central1-b", "ru-central1-d"] : {
+        for zone in ["ru-central1-a", "ru-central1-e", "ru-central1-d"] : {
           zone      = zone
           subnet_id = local.k8s_nodes_subnets[zone]
         }

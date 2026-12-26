@@ -48,7 +48,7 @@ Terraform автоматически создает следующие ресу�
 2. **IAM Service Account** для узлов кластера
 3. **Приватные подсети для k8s нод** в трех зонах:
    - `k8s-nodes-lesson-05-ru-central1-a` (10.22.0.0/24)
-   - `k8s-nodes-lesson-05-ru-central1-b` (10.22.1.0/24)
+   - `k8s-nodes-lesson-05-ru-central1-e` (10.22.1.0/24)
    - `k8s-nodes-lesson-05-ru-central1-d` (10.22.2.0/24)
 4. **Internet Gateway** для исходящего трафика из приватных подсетей
 5. **Route Table** с маршрутом через NAT Gateway

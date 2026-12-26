@@ -169,7 +169,7 @@ gatewayPolicy:
     ru-central1-a:
       # Разрешить прием трафика в этой зоне (true - зона активна, false - зона отключена)
       receiveTraffic: true
-    ru-central1-b:
+    ru-central1-e:
       receiveTraffic: true
     ru-central1-d:
       receiveTraffic: true

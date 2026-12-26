@@ -20,7 +20,7 @@ locals {
   # Map of zone -> k8s nodes subnet ID (lesson 05)
   k8s_nodes_subnets = {
     "ru-central1-a" = yandex_vpc_subnet.k8s_nodes_ru_central1_a.id
-    "ru-central1-b" = yandex_vpc_subnet.k8s_nodes_ru_central1_b.id
+    "ru-central1-e" = yandex_vpc_subnet.k8s_nodes_ru_central1_e.id
     "ru-central1-d" = yandex_vpc_subnet.k8s_nodes_ru_central1_d.id
   }
 
