@@ -13,7 +13,7 @@ mindmap
       yandex_vpc_subnet.default_ru_central1_*
         Подсети по умолчанию
         ru-central1-a
-        ru-central1-b
+        ru-central1-e
         ru-central1-d
       yandex_dns_zone.zone
         DNS зона
@@ -35,7 +35,7 @@ mindmap
       yandex_vpc_subnet.k8s_nodes
         ru-central1-a
           10.20.0.0/24
-        ru-central1-b
+        ru-central1-e
           10.20.1.0/24
         ru-central1-d
           10.20.2.0/24
@@ -66,7 +66,7 @@ mindmap
     Network Address
       yandex_vpc_address.gwin_gateway
         Статический публичный IP
-        Зона: ru-central1-b
+        Зона: ru-central1-e
     DNS
       yandex_dns_recordset.podinfo
         A-запись
@@ -112,7 +112,7 @@ mindmap
             Лог-группа: default
           Zones
             ru-central1-a
-            ru-central1-b
+            ru-central1-e
             ru-central1-d
       time_sleep.wait_for_alb_deletion
         Задержка: 120s
@@ -147,7 +147,7 @@ graph TB
         VPC_GW["yandex_vpc_gateway<br/>default<br/>(shared_egress_gateway)"]
         VPC_RT["yandex_vpc_route_table<br/>gateway<br/>(0.0.0.0/0 → gateway)"]
         VPC_SUBNET_A["yandex_vpc_subnet<br/>k8s_nodes_ru_central1_a<br/>(10.20.0.0/24)"]
-        VPC_SUBNET_B["yandex_vpc_subnet<br/>k8s_nodes_ru_central1_b<br/>(10.20.1.0/24)"]
+        VPC_SUBNET_E["yandex_vpc_subnet<br/>k8s_nodes_ru_central1_e<br/>(10.20.1.0/24)"]
         VPC_SUBNET_D["yandex_vpc_subnet<br/>k8s_nodes_ru_central1_d<br/>(10.20.2.0/24)"]
     end
 
@@ -186,7 +186,7 @@ graph TB
     DS_NET --> VPC_GW
     DS_NET --> VPC_RT
     DS_NET --> VPC_SUBNET_A
-    DS_NET --> VPC_SUBNET_B
+    DS_NET --> VPC_SUBNET_E
     DS_NET --> VPC_SUBNET_D
     DS_NET --> K8S_MODULE
     DS_MASTER_SUBNET --> K8S_MODULE
@@ -199,10 +199,10 @@ graph TB
     %% Dependencies - VPC
     VPC_GW --> VPC_RT
     VPC_RT --> VPC_SUBNET_A
-    VPC_RT --> VPC_SUBNET_B
+    VPC_RT --> VPC_SUBNET_E
     VPC_RT --> VPC_SUBNET_D
     VPC_SUBNET_A --> K8S_MODULE
-    VPC_SUBNET_B --> K8S_MODULE
+    VPC_SUBNET_E --> K8S_MODULE
     VPC_SUBNET_D --> K8S_MODULE
 
     %% Dependencies - IAM
@@ -237,7 +237,7 @@ graph TB
     classDef helm fill:#e0f2f1,stroke:#004d40,stroke-width:2px
 
     class DS_NET,DS_MASTER_SUBNET,DS_DEFAULT_SUBNETS,DS_DNS_ZONE,DS_CERT,DS_LOGGING,DS_CLIENT,DS_CLUSTER dataSource
-    class VPC_GW,VPC_RT,VPC_SUBNET_A,VPC_SUBNET_B,VPC_SUBNET_D vpc
+    class VPC_GW,VPC_RT,VPC_SUBNET_A,VPC_SUBNET_E,VPC_SUBNET_D vpc
     class K8S_MODULE k8s
     class IAM_SA,IAM_KEY,IAM_ROLES iam
     class NET_ADDR network
@@ -264,7 +264,7 @@ graph TB
 - **yandex_vpc_route_table.gateway** - таблица маршрутизации (0.0.0.0/0 → gateway)
 - **yandex_vpc_subnet.k8s_nodes_ru_central1_*** - три подсети для Kubernetes nodes:
   - `ru-central1-a`: 10.20.0.0/24
-  - `ru-central1-b`: 10.20.1.0/24
+  - `ru-central1-e`: 10.20.1.0/24
   - `ru-central1-d`: 10.20.2.0/24
 
 ### Kubernetes Cluster
@@ -293,7 +293,7 @@ graph TB
 
 ### Network Address
 
-- **yandex_vpc_address.gwin_gateway** - статический публичный IPv4 адрес для Gateway (зона: ru-central1-b)
+- **yandex_vpc_address.gwin_gateway** - статический публичный IPv4 адрес для Gateway (зона: ru-central1-e)
 
 ### DNS
 
@@ -331,7 +331,7 @@ graph TB
      - `GatewayPolicy` - политика для Gateway:
        - AutoScale: minZoneSize=2, maxSize=6
        - Logging: в лог-группу `default`
-       - Zones: ru-central1-a, ru-central1-b, ru-central1-d
+       - Zones: ru-central1-a, ru-central1-e, ru-central1-d
 
 5. **time_sleep.wait_for_alb_deletion** - задержка при удалении (120 секунд) для корректного удаления ALB перед удалением Gateway:
    - Зависит от: `helm_release.gwin_controller`, `yandex_vpc_address.gwin_gateway`
