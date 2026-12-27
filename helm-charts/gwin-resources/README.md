@@ -92,7 +92,7 @@ gatewayPolicy:
   zone:
     "ru-central1-a":
       receiveTraffic: true
-    "ru-central1-b":
+    "ru-central1-e":
       receiveTraffic: false
 ```
 
