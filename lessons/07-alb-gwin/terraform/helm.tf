@@ -92,7 +92,7 @@ resource "helm_release" "gwin_resources" {
       dns_zone                       = var.dns_zone
       gwin_controller_namespace_name = local.namespaces.gwin_controller.name
       gateway_ip_address             = yandex_vpc_address.gwin_gateway.external_ipv4_address[0].address
-      log_group_id                   = data.yandex_logging_group.default.id
+      # log_group_id                   = data.yandex_logging_group.default.id
       podinfo_namespace_labels       = local.namespaces.podinfo.labels
     })
   ]

@@ -33,6 +33,8 @@ data "yandex_cm_certificate" "le-certificate" {
   name = "le-certificate-${local.dns_zone_name}"
 }
 
-data "yandex_logging_group" "default" {
-  name = "default"
-}
+# Logging group - может использоваться для логирования ALB
+# если не потребуется - удалить
+# data "yandex_logging_group" "default" {
+#   name = "default"
+# }
